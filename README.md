@@ -1,5 +1,5 @@
 # NOVA PULSE Launch Intelligence — Trello + Custom Remote MCP Server + Dust Agent
-<<<<<<< HEAD
+
 
 ## 1. Use Case & Value Provided
 - **Scenario:** Fictional B2B MarTech company **NovaTech** is preparing to launch **NOVA PULSE** (an AI-powered campaign intelligence platform) on **22 February 2027**, led by Marketing Director **Emma Laurent** across Product, Creative, Analytics, Legal, Sales Enablement, and Customer Success.
