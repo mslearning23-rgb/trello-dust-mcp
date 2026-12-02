@@ -25,8 +25,8 @@
 - **Agent Reasoning & Action Preview:** Tested launch-readiness and status prompts and reviewed controlled card-update proposals (including analytics card `6b0f23f3779ea82ac9c9d1c5`) without unintended writes[cite: 5].
 
 ## 5. Assumptions, Tradeoffs & Limitations
-- **Prototype Scope:** Built as a time-boxed prototype using fictional NovaTech launch data and personal/trial accounts; role owners in card descriptions are not treated as assigned Trello members[cite: 5].
-- **Known Technical Limitations:** Stateless transport omits session management, `updateCard` in `src/trello.ts` needs proper `{ method: "PUT" }` and query/body parameter wiring for live writes, and end-to-end write + `get_card_details` read-back verification remains a follow-up rather than a proven flow[cite: 5].
+- **Prototype Scope:** Built as a time-boxed prototype using fictional NovaTech launch data and personal/trial accounts; role owners in card descriptions are not treated as assigned Trello members.
+- **Known Technical Limitations:** Stateless transport omits session management, `updateCard` in `src/trello.ts` needs proper `{ method: "PUT" }` and query/body parameter wiring for live writes, and end-to-end write + `get_card_details` read-back verification remains a follow-up rather than a proven flow.
 
 ## 6. Why This Approach Over Reasonable Alternatives
 - **Custom TypeScript MCP Server vs. Official Trello MCP / Zapier or n8n:** Building a custom MCP server gives full control over the exposed tool contract, Bearer auth boundary, and workflow-specific behavior—meeting the coding requirement directly rather than relying on off-the-shelf MCP or no-code/automation tools[cite: 5].
