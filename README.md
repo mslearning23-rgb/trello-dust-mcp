@@ -1,4 +1,5 @@
 # NOVA PULSE Launch Intelligence — Trello + Custom Remote MCP Server + Dust Agent
+<<<<<<< HEAD
 
 ## 1. Use Case & Value Provided
 - **Scenario:** Fictional B2B MarTech company **NovaTech** is preparing to launch **NOVA PULSE** (an AI-powered campaign intelligence platform) on **22 February 2027**, led by Marketing Director **Emma Laurent** across Product, Creative, Analytics, Legal, Sales Enablement, and Customer Success.
@@ -35,3 +36,38 @@
 ## 6. Why This Approach Over Reasonable Alternatives
 - **Custom TypeScript MCP Server vs. Official Trello MCP / Zapier or n8n:** Building a custom MCP server provides explicit control over the tool contract, Bearer auth boundary, and preview-first workflow while fulfilling the assignment's coding requirement directly rather than relying on off-the-shelf MCP or configuration-only automation.
 - **Live MCP Retrieval vs. Bulk Sync/Ingestion:** Querying Trello on demand via MCP ensures responses reflect current card state without maintaining a separate synced store or ingestion pipeline for a focused operational workflow.
+=======
+
+> **Submission Scope & Time Note:** Built in **~3.5–4 hours** as a focused, customer-deployable prototype demonstrating a custom TypeScript Remote MCP Server (`StreamableHTTPServerTransport`), constant-time Bearer token authentication, live Render deployment, a cross-functional B2B product launch scenario, and end-to-end read + approval-gated write/verification workflows in Dust.
+
+---
+
+## 1. Use Case & Value Provided
+
+* **Customer Scenario:** Fictional B2B MarTech company **NovaTech** is preparing to launch **NOVA PULSE** (an AI-powered campaign intelligence platform) on **22 February 2027**, led by Marketing Director **Emma Laurent** across Product, Creative, Analytics, Legal & Compliance, Sales Enablement, and Customer Success (with executive visibility for leadership/CMO).
+* **Problem Solved:** Launch deliverables, due dates, blockers, and cross-functional dependencies live across Trello boards, card descriptions, and checklists. As launch approaches, leadership struggles to separate recorded board facts from assumptions, spot silent downstream blockers early, or safely coordinate recovery actions without manual board-by-board auditing.
+* **Who Benefits:**
+  * **Launch Leads & PMMs (Emma Laurent):** On-demand, evidence-backed executive readiness briefings without manual status chasing.
+  * **Cross-Functional Workstream Owners (Product, Creative, Analytics, Legal, Sales, CS):** Clear visibility into explicit dependencies, missing delivery owners, and upstream blockers affecting their deliverables.
+  * **Executive Leadership:** High-signal risk escalation and confidence scoring ahead of a fixed launch date.
+* **Why an Agentic System (vs. Static Exports or Passive Q&A):**
+  1. **Dynamic Multi-Hop Investigation:** Resolves the target board (`list_boards`), scans all cards (`get_board_cards`), and selectively inspects deep card context (`get_card_details`) only for blocked, overdue, or critical-path items.
+  2. **Epistemic Discipline & Governance:** Separates recorded Trello facts from inferred risks and recommendations, flags missing ownership rather than guessing, and enforces a mandatory preview + explicit human approval gate before mutating Trello.
+  3. **Closed-Loop Execution & Verification:** Applies approved updates (`update_card` / `create_card`) and immediately reads back the card (`get_card_details`) to verify integrity—turning Dust into an operational control plane rather than a passive summarizer.
+* **Before vs. After:**
+  * *Before:* Hours spent weekly manually scanning boards, chasing updates across six teams, and risking missed blockers (such as overdue analytics tracking or unverified legal claims).
+  * *After:* On-demand launch-readiness synthesis grounded in live card evidence, explicit risk/dependency callouts, and approval-gated card updates with automated read-back verification.
+
+---
+
+## 2. How the Solution Works
+
+```text
+Dust Agent (NOVAPULSE_LaunchIntelligence)
+        │  HTTPS + Bearer Token (POST /mcp)
+        ▼
+Custom Remote MCP Server (Node.js + TypeScript + Express + Zod on Render)
+        │  HTTPS + API Key & Token
+        ▼
+Trello REST API ([https://api.trello.com/1](https://api.trello.com/1))
+>>>>>>> 17f8aa3 (Consolidate and update README with verified test results)
