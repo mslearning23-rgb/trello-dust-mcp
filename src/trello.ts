@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 const API_KEY = process.env.TRELLO_API_KEY!;
@@ -8,19 +7,25 @@ const BASE_URL = "https://api.trello.com/1";
 
 async function trelloRequest(
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  queryParams?: Record<string, string>
 ) {
-  const separator = endpoint.includes("?") ? "&" : "?";
+  const url = new URL(`${BASE_URL}${endpoint}`);
+  url.searchParams.set("key", API_KEY);
+  url.searchParams.set("token", TOKEN);
 
-  const url =
-    `${BASE_URL}${endpoint}${separator}` +
-    `key=${API_KEY}&token=${TOKEN}`;
+  if (queryParams) {
+    for (const [k, v] of Object.entries(queryParams)) {
+      url.searchParams.set(k, v);
+    }
+  }
 
-  const response = await fetch(url, options);
+  const response = await fetch(url.toString(), options);
 
   if (!response.ok) {
+    const bodyText = await response.text().catch(() => "");
     throw new Error(
-      `Trello API error: ${response.status}`
+      `Trello API error: ${response.status}${bodyText ? ` - ${bodyText}` : ""}`
     );
   }
 
@@ -32,12 +37,14 @@ export async function listBoards() {
 }
 
 export async function getBoardCards(boardId: string) {
-  return trelloRequest(`/boards/${boardId}/cards`);
+  return trelloRequest(`/boards/${encodeURIComponent(boardId)}/cards`);
 }
 
 export async function getCardDetails(cardId: string) {
   return trelloRequest(
-    `/cards/${encodeURIComponent(cardId)}?fields=id,name,desc,due,dueComplete,idList,url`
+    `/cards/${encodeURIComponent(cardId)}`,
+    {},
+    { fields: "id,name,desc,due,dueComplete,idList,url" }
   );
 }
 
@@ -65,7 +72,7 @@ export async function updateCard(
 
   return trelloRequest(
     `/cards/${encodeURIComponent(cardId)}`,
-    "PUT",
+    { method: "PUT" },
     params
   );
 }
@@ -75,15 +82,13 @@ export async function createCard(
   name: string,
   description: string
 ) {
-  return trelloRequest("/cards", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
+  return trelloRequest(
+    "/cards",
+    { method: "POST" },
+    {
       idList: listId,
       name,
       desc: description
-    })
-  });
+    }
+  );
 }
