@@ -11,7 +11,7 @@
 - **Who Benefits:**
   - **Launch Leads & PMMs (Emma Laurent):** On-demand, evidence-backed executive readiness briefings without manual status chasing.
   - **Cross-Functional Workstream Owners (Product, Creative, Analytics, Legal, Sales, CS):** Clear visibility into explicit dependencies, missing delivery owners, and upstream blockers affecting their deliverables.
-  - **Executive Leadership:** High-signal risk escalation and confidence scoring ahead of a fixed launch date.
+  - **Executive Leadership:** High-signal risk escalation of a fixed launch date.
 - **Why an Agentic System:** Rather than manual board reviews, static exports, or passive Q&A, the Dust agent runs a closed-loop workflow:
   1. **Dynamic multi-hop investigation:** Resolves the target board (`list_boards`), retrieves cards (`get_board_cards`), and selectively inspects deep card details (`get_card_details`) on blocked, overdue, or critical-path items.
   2. **Epistemic discipline & governance:** Separates recorded Trello facts from inferred risks and recommendations, flags missing ownership rather than guessing, and requires a preview plus explicit human approval before modifying Trello.
