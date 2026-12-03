@@ -34,4 +34,6 @@ Custom Remote MCP Server (Node.js + TypeScript + Express + Zod on Render)
 Trello REST API ([https://api.trello.com/1](https://api.trello.com/1))
 
 
+## 3. Production Next Step
+
 * **Production Next Step — Event-Driven Proactive Escalation (Not Built):** Today, the workflow is pull-based (on-demand executive briefings in Dust). In production, a thin webhook listener verifying Trello's `X-Trello-Webhook` HMAC-SHA1 signature could trigger the `NOVAPULSE_LaunchIntelligence` agent via Dust's API whenever a critical-path card receives a `Blocked` label or passes its due date—reusing this same MCP server to evaluate downstream launch impact and post an approval-gated recovery brief to Slack.
