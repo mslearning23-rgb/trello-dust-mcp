@@ -2,7 +2,7 @@
 
 > **Time & Scope Note:** Built in roughly 3.5–4 hours as a focused prototype demonstrating a custom TypeScript Remote MCP Server (`StreamableHTTPServerTransport`), constant-time Bearer token authentication, live Render deployment, a multi-team B2B product launch scenario, and end-to-end read plus approval-gated write/verification workflows in Dust.
 
-**Quick links:** [Dust agent instructions](docs/dust-agent-instructions.md) · [Evidence screenshots](docs/evidence/) · Live health check: `https://trello-dust-mcp.onrender.com/health`
+**Quick links:** [Dust agent instructions](docs/dust-agent-instructions.md) · [Evidence screenshots](docs/evidences/) · Live health check: `https://trello-dust-mcp.onrender.com/health`
 
 ---
 
