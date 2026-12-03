@@ -31,8 +31,9 @@ Dust Agent (NOVAPULSE_LaunchIntelligence)
 Custom Remote MCP Server (Node.js + TypeScript + Express + Zod on Render)
         │  HTTPS + API Key & Token
         ▼
-Trello REST API ([https://api.trello.com/1](https://api.trello.com/1))
-
+Trello REST API ([https://api.trello.com/1](https://api.trello.com/1)) 
+```
+---
 
 ## 3. Production Next Step
 
