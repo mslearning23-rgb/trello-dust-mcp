@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import express from "express";
@@ -23,6 +22,8 @@ if (!MCP_BEARER_TOKEN) {
   throw new Error("Missing MCP_BEARER_TOKEN in environment");
 }
 
+const expectedTokenBuffer = Buffer.from(MCP_BEARER_TOKEN);
+
 // Authentication middleware
 function authenticate(
   req: express.Request,
@@ -40,13 +41,11 @@ function authenticate(
   }
 
   const suppliedToken = authorization.slice(7);
-
   const supplied = Buffer.from(suppliedToken);
-  const expected = Buffer.from(MCP_BEARER_TOKEN);
 
   if (
-    supplied.length !== expected.length ||
-    !timingSafeEqual(supplied, expected)
+    supplied.length !== expectedTokenBuffer.length ||
+    !timingSafeEqual(supplied, expectedTokenBuffer)
   ) {
     res.status(401).json({
       error: "Invalid bearer token"
@@ -75,10 +74,7 @@ app.post("/mcp", authenticate, async (req, res) => {
   // Register your existing five Trello tools
   registerTools(server);
 
-  // Stateless transport: no session IDs
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: undefined
-  });
+  const transport = new StreamableHTTPServerTransport({});
 
   res.on("close", () => {
     void transport.close();

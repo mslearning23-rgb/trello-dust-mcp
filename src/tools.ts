@@ -1,4 +1,3 @@
-
 import { McpServer } from
   "@modelcontextprotocol/sdk/server/mcp.js";
 
@@ -75,7 +74,6 @@ export function registerTools(server: McpServer) {
     }
   );
 
-
   // TOOL 4: Get individual card details
   server.tool(
     "get_card_details",
@@ -106,11 +104,25 @@ export function registerTools(server: McpServer) {
       listId: z.string().optional()
     },
     async ({ cardId, name, description, listId }) => {
-      const card = await updateCard(cardId, {
-        name,
-        description,
-        listId
-      });
+      const updates: {
+        name?: string;
+        description?: string;
+        listId?: string;
+      } = {};
+
+      if (name !== undefined) {
+        updates.name = name;
+      }
+
+      if (description !== undefined) {
+        updates.description = description;
+      }
+
+      if (listId !== undefined) {
+        updates.listId = listId;
+      }
+
+      const card = await updateCard(cardId, updates);
 
       return {
         content: [{
@@ -120,5 +132,5 @@ export function registerTools(server: McpServer) {
       };
     }
   );
-  
+
 }

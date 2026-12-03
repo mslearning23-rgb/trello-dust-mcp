@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 const API_KEY = process.env.TRELLO_API_KEY;
@@ -198,8 +197,14 @@ async function main() {
       continue;
     }
 
+    const targetListId = listIds[card.list];
+
+    if (!targetListId) {
+      throw new Error(`Missing list ID for list name: ${card.list}`);
+    }
+
     const params: Record<string, string> = {
-      idList: listIds[card.list],
+      idList: targetListId,
       name: card.name,
       desc: card.desc,
       due: card.due,
